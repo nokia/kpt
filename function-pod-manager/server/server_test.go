@@ -115,6 +115,7 @@ func TestManagerOptionsOmitNonPositiveLeaseDurations(t *testing.T) {
 	assert.Nil(t, got.RetryPeriod)
 	assert.Contains(t, got.Cache.DefaultNamespaces, "pods")
 	assert.Contains(t, got.Cache.DefaultNamespaces, "requests")
+	assert.Empty(t, got.Cache.ByObject)
 }
 
 func TestNewReconcilerCopiesProcessOptions(t *testing.T) {
@@ -127,7 +128,6 @@ func TestNewReconcilerCopiesProcessOptions(t *testing.T) {
 	opts.RequestNamespace = "requests"
 	opts.WrapperServerImage = "wrapper:test"
 	opts.DefaultImagePrefix = "example.com/functions"
-	opts.EnablePrivateRegistries = true
 	opts.MaxParallelPods = 3
 	opts.PodTTL = 12 * time.Minute
 	scheme := runtime.NewScheme()
